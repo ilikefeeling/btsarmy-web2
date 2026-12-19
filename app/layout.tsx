@@ -17,13 +17,37 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.bts-army.app"),
   title: "BTS Army Global Community",
-  description: "Innovating Daily Life with AI Intelligence.",
+  description: "BTS Army Global Community web app connecting fans worldwide with AI-powered daily tools, community updates, and interactive fan features.",
+  alternates: {
+    canonical: "https://www.bts-army.app/",
+  },
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
     title: "BTS Army",
+  },
+  openGraph: {
+    type: "website",
+    title: "BTS Army Global Community",
+    description: "BTS Army Global Community web app connecting fans worldwide with AI-powered daily tools, community updates, and interactive fan features.",
+    url: "https://www.bts-army.app/",
+    images: [
+      {
+        url: "https://www.bts-army.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "BTS Army Global Community",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BTS Army Global Community",
+    description: "BTS Army Global Community web app connecting fans worldwide with AI-powered daily tools, community updates, and interactive fan features.",
+    images: ["https://www.bts-army.app/og-image.png"],
   },
   other: {
     "google-adsense-account": "ca-pub-5225442926231030",
@@ -51,6 +75,24 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              name: "BTS Army Global Community",
+              url: "https://www.bts-army.app/",
+              description:
+                "BTS Army Global Community web app connecting fans worldwide with AI-powered daily tools, community updates, and interactive fan features.",
+              applicationCategory: "Media",
+              operatingSystem: "Web",
+              image: "https://www.bts-army.app/og-image.png",
+            }),
+          }}
+        />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
